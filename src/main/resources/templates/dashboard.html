@@ -1,0 +1,53 @@
+
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Vaccination Dashboard</title>
+    <style>
+        table {
+            width: 90%;
+            margin: auto;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+        .OVERDUE { color: red; font-weight: bold; }
+        .UPCOMING { color: orange; }
+        .DUE { color: green; }
+    </style>
+</head>
+<body>
+
+<h2 align="center">Vaccination Due List</h2>
+
+<table>
+    <tr>
+        <th>Vaccine Name</th>
+        <th>Dose No</th>
+        <th>Date</th>
+        <th>Status</th>
+    </tr>
+
+    <tr th:each="record : ${records}">
+        <td th:text="${record.vaccine.name}"></td>
+        <td th:text="${record.doseNumber}"></td>
+        <td th:text="${record.dateTaken}"></td>
+        <td th:text="${record.status}"
+            th:class="${record.status}"></td>
+    </tr>
+</table>
+
+<br>
+<div align="center">
+    <a href="/add">Add Vaccination</a>
+</div>
+
+</body>
+</html>

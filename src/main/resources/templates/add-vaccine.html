@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Vaccine</title>
+</head>
+<body>
+
+<h2>Add Vaccination</h2>
+
+<form action="/save" method="post">
+
+    <label>Vaccine:</label>
+    <select name="vaccineId" required>
+        <option th:each="v : ${vaccines}"
+                th:value="${v.id}"
+                th:text="${v.name}">
+        </option>
+    </select>
+
+    <br><br>
+
+    <label>First Dose Date:</label>
+    <input type="date" name="dateTaken" required>
+
+    <br><br>
+
+    <button type="submit">Save</button>
+</form>
+
+</body>
+</html>
